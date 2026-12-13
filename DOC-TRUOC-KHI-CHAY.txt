@@ -1,0 +1,38 @@
+========================================================================
+  DIRECTORAI — BẢN GIỮA (~2GB) — HƯỚNG DẪN CÀI SANG MÁY MỚI
+========================================================================
+
+Đã GOM SẴN (không tải lại): model AI nhẹ hay dùng + ffmpeg + YuNet dò-mặt.
+  - CLIP, whisper-base, htdemucs (tách nhạc), PANNs (audio), yolov8n, YuNet.
+CHỈ CÒN TẢI KHI CÀI (cần internet, ~2.5GB): torch CUDA (theo card) + vài
+deps + node. Card 50-series tự tải torch cu128; card cũ cu121.
+Cơ chế: CÓ rồi -> bỏ qua, THIẾU -> mới tải.
+
+------------------------------------------------------------------------
+BƯỚC 0 — CÀI TAY (script không tự cài được)
+------------------------------------------------------------------------
+  1) Premiere Pro 2026 (v26+)
+  2) NVIDIA driver mới (torch kèm CUDA — không cần CUDA Toolkit riêng)
+  3) UXP Developer Tools (Creative Cloud -> Marketplace)
+  (Tùy chọn) Beauty Box (Digital Anarchy) — CHỈ cần cho "Làm mịn da".
+
+------------------------------------------------------------------------
+BƯỚC 1 — GIẢI NÉN:  ra ổ còn >=15GB trống, đường dẫn KHÔNG dấu/khoảng trắng.
+BƯỚC 2 — CÀI:       double-click  CAI-DAT.bat   (~5-15 phút, chỉ tải torch).
+   * Báo "vừa cài Node/Python, chạy lại" -> đóng, chạy lại CAI-DAT.bat.
+BƯỚC 3 — KEY+DEV:   mở .env điền GEMINI_API_KEY; Premiere -> Preferences
+                    -> Plugins -> tick "Enable developer mode" -> restart.
+BƯỚC 4 — CHẠY:      double-click  run-dist.bat   (2 cửa sổ, chờ ~30-60s).
+                    Premiere -> UXP Developer Tools -> Add Plugin
+                    -> apps\panel\dist\manifest.json -> Load
+                    -> Window -> UXP Plugins -> DirectorAI
+BƯỚC 5 — KIỂM TRA:  double-click  doctor.bat
+
+NHỮNG LẦN SAU: chỉ cần  run-dist.bat  -> mở panel.
+
+LỖI HAY GẶP:
+  - torch tải chậm/lỗi: chạy lại CAI-DAT.bat (bỏ qua phần đã có).
+  - "Làm mịn da" không chạy: chưa cài Beauty Box trong Premiere.
+  - Panel mất kết nối: đảm bảo 2 cửa sổ Sidecar + Server đang mở.
+  - "Plugin Load Failed": chưa bật Developer mode -> Bước 3 + restart Premiere.
+========================================================================

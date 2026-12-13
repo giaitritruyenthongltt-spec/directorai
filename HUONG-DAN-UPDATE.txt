@@ -1,0 +1,102 @@
+DirectorAI — HE THONG UPDATE QUA WEB  (tai lieu admin)
+=======================================================
+
+TONG QUAN
+  - Web (lttstudios.com/directorai) = nguon chuan. May tu check + tu cap nhat.
+  - May chay 100% LOCAL (C:\DirectorAI). Web chi dung luc cai/update.
+
+────────────────────────────────────────────────────────────
+A) PHAT HANH BAN MOI  (moi khi dev xong tinh nang)
+  1. Dev + test tren may nay (D:\DirectorAI-Next\DirectorAI-Next).
+  2. Double-click  PHAT-HANH.bat  -> go version label + ghi chu.
+     -> Tu dong: dong goi source-vN.zip (chi code) + latest.json + upload len host.
+  (Yeu cau: co publish-config.txt voi PUBLISH_SECRET khop publish.php tren host.)
+
+  => Sau vai giay: may nhan vien mo panel se thay banner "Co ban moi".
+
+────────────────────────────────────────────────────────────
+B) CAI MAY MOI  (1 lan/may)
+  1. Chep bo cai (DirectorAI-Next da SACH) sang may -> giai nen.
+     (Tao bo cai sach: chay  lam-sach-bo-cai.bat  roi nen thu muc thanh .zip.
+      lam-sach da xoa node_modules/.venv/dist/.env + SECRET admin.)
+  2. Double-click  CAI-DAT.bat  -> cai vao  C:\DirectorAI  (setup ~10-30' lan dau).
+     -> Tu ghi .dai-state (build da cai) de sau nay tu nhan biet ban moi.
+  3. Dien GEMINI_API_KEY o  C:\DirectorAI\.env
+  4. Chay  C:\DirectorAI\run-dist.bat  -> nap panel tu C:\DirectorAI\apps\panel\dist\manifest.json
+  5. (Nen) Chay  C:\DirectorAI\NGHIEM-THU.bat  -> smoke-test: state/gpu/files +
+     server:7778 + sidecar:8000 + update.check. Bao PASS la san sang.
+
+────────────────────────────────────────────────────────────
+C) MAY NHAN VIEN TU CAP NHAT
+  - Mo panel -> server tu check web -> hien banner "Co ban moi vN".
+  - Bam "Cap nhat" -> AP-DUNG-UPDATE.bat chay o cua so rieng:
+      tai -> verify sha256 -> ap dung -> build -> restart -> bao dashboard.
+  - Sau do NAP LAI panel (hoac mo lai Premiere) de lay code moi.
+  - Cach khac: double-click  C:\DirectorAI\AP-DUNG-UPDATE.bat  de tu kiem tra/cap nhat.
+
+────────────────────────────────────────────────────────────
+D) XEM TRANG THAI CA DOI MAY
+  - Mo:  https://lttstudios.com/directorai/index.php?token=15a99e9dc81add2e59fe61e1
+    (dashboard da khoa bang token - thieu token se bao Forbidden).
+  - Bang: may nao build may, OK/LOI, lan cuoi bao, GPU.
+  - May CU (build thap hon) hoac LOI (build fail) se hien mau canh bao.
+
+────────────────────────────────────────────────────────────
+E) ROLLBACK (khi ban moi bi loi)
+  - Double-click  RONG-VE.bat  -> chon build cu muon quay ve (vd 2).
+  - No phat hanh NOI DUNG cu duoi 1 build MOI (cao hon) -> may tu "tien ve" noi dung do.
+  - (source-vN.zip cua ban do phai con tren host — PHAT-HANH giu cac ban cu.)
+
+────────────────────────────────────────────────────────────
+F) BAO MAT
+  - publish-config.txt (PUBLISH_SECRET) va ftp-config.txt: BI MAT, chi o may admin.
+  - .secrets\ chua KHOA RIENG ky so (S1) -> TUYET DOI khong phan phoi.
+    Da tu dong LOAI khoi source zip (PHAT-HANH /XD) + bo cai (lam-sach xoa .secrets).
+  - KY SO (S1): moi ban phat hanh duoc ky RSA; updater tren may verify bang khoa CONG
+    nhung san trong AP-DUNG-UPDATE.bat -> chong ke gian gia latest.json/zip. Manifest
+    KHONG ky se bi may TU CHOI. (Doi khoa: chay tools\sinh-khoa-ky.ps1 -Force roi dan
+    lai chuoi PUB vao AP-DUNG-UPDATE.bat + phat hanh lai.)
+  - Dashboard khoa bang token (?token=...). Status endpoint khoa bang X-DAI-Secret
+    (chia se trong bo cai - chi chan spam ngoai).
+  - KHONG BAO GIO dat .env / API key / .secrets len web.
+
+  LUU Y CHUYEN DOI (1 lan): ban build 2 tren host hien CHUA ky. Ban SEED dau tien
+  (build 3) se duoc ky va mang updater moi. May dang chay se ap build 3 bang updater
+  CU (chua verify) -> tu build 4 tro di moi verify. Ke tu khi co updater moi, MOI ban
+  phat hanh deu PHAI ky (PHAT-HANH/RONG-VE tu ky - can .secrets\sign-private.xml).
+
+────────────────────────────────────────────────────────────
+G) FILE HE THONG (may admin, thu muc dev)
+  PHAT-HANH.bat          phat hanh ban moi len web
+  RONG-VE.bat            rollback
+  lam-sach-bo-cai.bat    rua bo cai truoc khi phan phoi
+  CAI-DAT.bat            (di kem bo cai) cai vao C:\DirectorAI
+  AP-DUNG-UPDATE.bat     (di kem bo cai) updater tren may
+  publish-config.txt     SECRET (khong chia se)
+  phien-ban.txt          so build hien tai (PHAT-HANH tu tang)
+  D:\DirectorAI-dist\    noi xuat source-vN.zip + latest.json + archive latest-vN.json
+
+  Web (public_html/directorai/):
+  latest.json  publish.php  status.php  index.php(dashboard)  source-vN.zip  data/
+
+────────────────────────────────────────────────────────────
+H) GIOI HAN da biet (chap nhan)
+  - Sau cap nhat luon phai BUILD + NAP LAI panel (khong tranh duoc — runtime may-rieng).
+  - Rollback bang HA so build KHONG downgrade duoc -> phai dung RONG-VE (phat hanh lai noi dung cu).
+  - Model tai tu nguon chinh thuc (HF) luc cai lan dau (~5GB/may, 1 lan).
+
+────────────────────────────────────────────────────────────
+I) UPSCALE VIDEO (tab Tu dong) — engine + giao hang
+  - Tinh nang: upscale clip 480p/720p -> 1080p bang Real-ESRGAN NCNN-Vulkan (chay GPU,
+    KHONG can torch/CUDA). Che do: clip da chon / ca track. Preset Fast/Quality
+    (Quality tu KHOA neu VRAM < ~12GB). Thay clip tai cho, giu audio/FPS/ti le.
+  - ENGINE (~48MB, vendor/upscale/engine) — 2 duong giao:
+      * May MOI (bo cai): engine da nam SAN trong bo cai (lam-sach giu vendor).
+      * May CU (update qua web): update LOAI vendor -> lan upscale DAU tu tai
+        `upscale-engine.zip` tu host (lazy-fetch, ~48MB, 1 lan) roi giai nen.
+  - KHI DOI ENGINE (them/thay model): phai TAO LAI + UPLOAD lai upscale-engine.zip:
+      1) Nen thu muc  vendor\upscale\engine  -> upscale-engine.zip
+         (cau truc zip: engine\... o goc; giai nen ra vendor\upscale\).
+      2) Upload len host:  directorai/upscale-engine.zip  (File Manager).
+  - Neu host rate-limit (403) khi nhieu may tai cung luc: ensure_engine tu RETRY
+    (3 lan, backoff). Nguoi dung bam lai cung tai lai.

@@ -1,0 +1,2 @@
+# DirectorAI - build dong goi boi PHAT-HANH.bat.
+build=38

@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "updated_at": "2026-08-05T23:00:00+07:00",
+  "migration_mode": false,
+  "active_gates": ["A6"],
+  "production_write_enabled": false,
+  "gates": [
+    {"id": "A0", "name": "Baseline & governance", "status": "PASS", "legacy_baseline_percent": 100, "blockers": [], "acceptance": []},
+    {"id": "A1", "name": "Dev control foundation", "status": "IN PROGRESS", "legacy_baseline_percent": 95, "blockers": ["I-013 normal two-display regression"], "acceptance": []},
+    {"id": "A2", "name": "Semantic control & MCP", "status": "IN PROGRESS", "legacy_baseline_percent": 70, "blockers": ["Unique DirectorAI UXP selector", "Write permission/read-back layer", "Claude E2E deferred by D-019"], "acceptance": []},
+    {"id": "A3", "name": "DirectorAI MVP", "status": "IN PROGRESS", "legacy_baseline_percent": 95, "blockers": ["Production mutation pilot at A8", "Fleet rollout gates at A9"], "acceptance": []},
+    {
+      "id": "A4",
+      "name": "LTT Studio MVP",
+      "status": "IN PROGRESS",
+      "legacy_baseline_percent": 92,
+      "blockers": [],
+      "acceptance": [
+        {"id": "service-auth", "title": "Scoped machine service auth", "weight": 15, "status": "PASS", "evidence": ["workspace/rnd/I-033-ltt-headless-service-auth/verification.json"]},
+        {"id": "idempotency-artifact", "title": "Durable idempotency and artifact gate", "weight": 20, "status": "PASS", "evidence": ["workspace/rnd/I-035-ltt-server-idempotency-artifact-resolver/verification.json"]},
+        {"id": "run-state", "title": "Normalized run state and ledger sync", "weight": 15, "status": "PASS", "evidence": ["workspace/rnd/I-037-ltt-run-state-ledger-sync/verification.json"]},
+        {"id": "gemini-review", "title": "Scoped Gemini review and cost ledger", "weight": 20, "status": "PASS", "evidence": ["workspace/rnd/I-040-gemini-semantic-qc-fallback/verification.json"]},
+        {"id": "installer-canary", "title": "Fresh-install and upgrade canary", "weight": 15, "status": "PASS", "evidence": ["workspace/rnd/I-047-ltt-installer-canary/verification.json"]},
+        {"id": "p0-provider-e2e", "title": "Remaining P0 provider E2E", "weight": 15, "status": "DEFERRED_OPERATOR_ACCEPTED", "evidence": ["workspace/rnd/I-046-ltt-live-readonly-preflight/verification.json"]}
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Media intelligence eval",
+      "status": "IN PROGRESS",
+      "legacy_baseline_percent": 55,
+      "blockers": ["Formal multi-reviewer production calibration intentionally deferred; current DEV scope uses one operator reviewer"],
+      "acceptance": [
+        {"id": "qc-contract", "title": "Semantic QC contract", "weight": 15, "status": "PASS", "evidence": ["workspace/rnd/I-038-semantic-video-qc-contract/verification.json"]},
+        {"id": "provider-negative", "title": "Provider video negative control", "weight": 15, "status": "PASS", "evidence": ["workspace/rnd/I-040-gemini-semantic-qc-fallback/verification.json"]},
+        {"id": "artifact-seed", "title": "Real AI artifact seed set", "weight": 15, "status": "PASS", "evidence": ["workspace/rnd/I-041-gemini-ai-artifact-goldset/verification.json"]},
+        {"id": "human-adjudication", "title": "Two human reviewers and adjudication", "weight": 20, "status": "DEFERRED_SINGLE_OPERATOR", "evidence": []},
+        {"id": "balanced-set", "title": "Balanced decision gold set", "weight": 15, "status": "DEFERRED_SINGLE_OPERATOR", "evidence": ["workspace/rnd/I-048-balanced-qc-candidate-pack/verification.json"]},
+        {"id": "calibration", "title": "Metrics and threshold calibration", "weight": 20, "status": "DEFERRED_SINGLE_OPERATOR", "evidence": []}
+      ]
+    },
+    {"id": "A6", "name": "Closed-loop editing", "status": "PLANNED", "legacy_baseline_percent": 15, "blockers": ["Pre-operation structure is complete and Q38-Q39 are locked; Q40-B still needs exact project/sequence identifiers", "Safe execute/verify/repair loop is not implemented or live-tested yet"], "acceptance": []},
+    {"id": "A7", "name": "Reliability & security", "status": "IN PROGRESS", "legacy_baseline_percent": 25, "blockers": ["Credential rotation", "Historical log retention/secure cleanup", "Reliability budgets"], "acceptance": []},
+    {"id": "A8", "name": "Pilot production", "status": "PLANNED", "legacy_baseline_percent": 10, "blockers": ["Pilot mutation on a copied sequence"], "acceptance": []},
+    {"id": "A9", "name": "Release & fleet", "status": "IN PROGRESS", "legacy_baseline_percent": 30, "blockers": ["Staged second-machine rollout", "Fleet dashboard and rollback drill", "Self-contained MCPB"], "acceptance": []}
+  ]
+}

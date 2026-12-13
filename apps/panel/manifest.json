@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 5,
+  "id": "com.directorai.panel",
+  "name": "DirectorAI",
+  "version": "2.1.0",
+  "main": "index.html",
+  "host": {
+    "app": "premierepro",
+    "minVersion": "25.1.0"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "directorai-main",
+      "label": {
+        "default": "DirectorAI"
+      },
+      "minimumSize": { "width": 360, "height": 420 },
+      "maximumSize": { "width": 2048, "height": 2048 },
+      "preferredDockedSize": { "width": 480, "height": 820 },
+      "preferredFloatingSize": { "width": 760, "height": 1000 },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/icon23.png",
+          "scale": [1, 2]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "path": "icons/icon23.png",
+      "scale": [1, 2],
+      "species": ["pluginList"]
+    }
+  ],
+  "requiredPermissions": {
+    "allowCodeGenerationFromStrings": false,
+    "network": {
+      "domains": "all"
+    },
+    "localFileSystem": "request",
+    "webScripting": {
+      "enabled": true,
+      "allow": ["127.0.0.1", "localhost"]
+    }
+  }
+}

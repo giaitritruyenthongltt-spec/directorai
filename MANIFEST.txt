@@ -1,0 +1,17 @@
+﻿DirectorAI — bo cai dong goi
+Ngay dong goi : 2026-07-05 14:00
+Nguon         : D:\CODE AI\PREMIRE
+Dung luong    : 2115.2 MB
+ffmpeg nhung  : True
+
+CACH DUNG TREN MAY MOI:
+  1) Cai tay (xem HUONG-DAN-CAI-DAT.docx): Premiere Pro 2026, NVIDIA driver, UXP Developer Tools.
+     (Tuy chon) Beauty Box cua Digital Anarchy — CHI can neu dung tinh nang "Lam min da".
+  2) Double-click  CAI-DAT.bat   (tu cai Node/Python/torch/demucs/yolo + tai model gom YuNet do-mat).
+  3) Mo .env dien GEMINI_API_KEY.
+  4) Chay  run-dist.bat  -> nap panel qua UXP Developer Tools (apps\panel\dist\manifest.json).
+  5) doctor.bat de kiem tra (co check model YuNet + FaceDetectorYN + nhac Beauty Box).
+
+DA KEM SAN: model YuNet do-mat (models\face_detection_yunet_2023mar.onnx), ffmpeg (neu bat).
+DA LOAI KHOI GOI (tu sinh lai tren may moi):
+  node_modules, .venv, dist, .git, .turbo, .secrets, future, press, social, samples, *.log, .env
